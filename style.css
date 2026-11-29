@@ -1,0 +1,134 @@
+
+/* Paleta de cor - repetir codigo cor pelo arquivo é ruim. Se quiser mudar o azul do site inteiro, troque só --pri. */
+  
+:root{
+  --bg:#f4f5f9;     /* fundo da pag. */
+  --card:#fff;      /* fundo dos cartao brancos */
+  --line:#e3e6ee;   /* cor das bordas */
+  --ink:#0f172a;    /* cor do texto principal */
+  --mut:#64748b;    /* cinza dos textos de apoio */
+  --side:#0f172a;   /* azul-escuro do menu lateral */
+  --head:#f1f4f9;   /* fundo do cabeçalho das tabelas */
+  --pri:#2563eb;    /* azul dos botões principais */
+  --ok:#16a34a;     /* verde (a situaçao "Ativo", recebido) */
+  --okbg:#dcfce7;   /* fundo verde-claro da etiqueta */
+  --bad:#dc2626;    /* vermelho (atrasos) */
+  --badbg:#fee2e2;  /* fundo rosado da etiqueta de atraso */
+  box-sizing:border-box;
+  /* aqui evitando que o conteúdo fique atrás da "barrinha" de celulares com notch */
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* modo escuro automatico */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020;--card:#151c30;--line:#27304a;--ink:#e8ecf5;
+    --mut:#94a3b8;--head:#1b2440;--side:#070b17;--okbg:#14532d;--badbg:#5b1a1a;
+  }
+}
+
+/* regras geral da pag. */
+*{box-sizing:border-box}  /* o tamanho de uma caixa ja inclui a borda e o espaço interno */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;
+}
+.hidden{display:none!important}  /* classe para ESCONDER qualquer coisa. O JavaScript liga e desliga ela */
+
+/* peças reutilizavel: campos, botao, rotulos */
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+input,select{
+  width:100%;height:44px;
+  border:1px solid var(--line);border-radius:10px;
+  padding:0 14px;font:inherit;
+  background:var(--card);color:var(--ink);
+}
+button{
+  font:inherit;font-weight:600;cursor:pointer;
+  border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);
+  height:42px;padding:0 18px;
+}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}  /* botao azul vai destacar */
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}        /* contorno ao navegar pelo teclado */
+.link{background:none;border:0;color:var(--pri);padding:0;height:auto;font-weight:500} /* botão com cara de link */
+.sub{color:var(--mut);margin:4px 0 0}                                   /* texto cinza abaixo dos títulos */
+
+/* tela de login dividi 2 */
+#login{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hero{background:var(--side);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:48px}
+.hero h1{font-size:44px;margin:0 0 12px}
+.hero p{color:#cbd5e1;margin:0;max-width:420px;font-size:18px}
+.lwrap{display:flex;align-items:center;justify-content:center;padding:24px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;width:100%;max-width:400px}
+.lcard h2{margin:0;font-size:28px}
+.lcard label{color:var(--ink);font-size:14px;margin-top:18px}
+.lcard .pri{width:100%;height:46px;margin-top:20px}
+.right{text-align:right;margin-top:16px}
+
+/* estrutura do app: menu à esquerda, conteúdo à direita */
+#app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:var(--side);color:#fff;padding:24px}
+aside h1{font-size:20px;margin:0}
+aside small{color:#94a3b8;font-size:13px}
+nav{margin-top:36px;display:flex;flex-direction:column;gap:8px}
+nav button{background:none;border:0;color:#e2e8f0;text-align:left;height:44px;padding:0 14px;font-weight:500}
+nav button.on{background:var(--pri);color:#fff}   /* o item do menu da tela atual fica azul */
+main{padding:36px 40px;min-width:0}
+main h1{font-size:34px;margin:0}
+
+/* cartao e grades (o "tijolinho" das telas) */
+.grid{display:grid;gap:24px;margin-top:24px}
+.g2{grid-template-columns:5fr 6fr}          /* 2 colunas */
+.g3{grid-template-columns:repeat(3,1fr)}    /* 3 colunas iguais */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.card h2{font-size:21px;margin:0 0 14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0}  /* "ex; nome ........ Maria" */
+.row span{color:var(--mut)}
+.row b{font-weight:600}
+
+/* etiquetas (ativo / "23 dias") */
+.badge{background:var(--okbg);color:var(--ok);padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+
+/* tabelas */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}  /* no celular, a tabela rola de lado */
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{background:var(--head);color:var(--mut);font-size:13px;text-align:left;padding:12px 16px}
+td{padding:14px 16px;border-top:1px solid var(--line)}
+
+/* formulario e botões de ação, indicadores do financeiro */
+.form{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}   /* campos lado a lado; se faltar espaço, quebram linha */
+.form>div{flex:1;min-width:140px}
+.form button{height:44px}
+.act{display:flex;gap:8px}              /* "Editar" e "Remover" lado a lado */
+.act button{height:38px;padding:0 14px}
+.kpi small{color:var(--mut);font-size:15px}
+.kpi div{font-size:38px;font-weight:700;margin-top:8px}  /* números grandes */
+.foot{display:flex;justify-content:flex-end;margin-top:24px}
+.top{display:flex;justify-content:flex-end;margin-bottom:14px}
+
+/* aviso rápido que aparece no canto ("Presença registrada.") */
+.toast{
+  position:fixed;
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;
+  background:var(--ink);color:var(--bg);
+  padding:12px 18px;border-radius:10px;font-weight:500;
+}
+
+/* ajuste p/celular - td vira uma coluna so e o menu lateral vira uma barra no topo. */
+@media(max-width:860px){
+  #login{grid-template-columns:1fr}
+  .hero{padding:32px}.hero h1{font-size:32px}
+  #app{grid-template-columns:1fr}
+  aside{padding:16px}
+  nav{flex-direction:row;margin-top:12px;overflow-x:auto}
+  nav button{white-space:nowrap}
+  main{padding:20px 16px}
+  .g2,.g3{grid-template-columns:1fr}
+}

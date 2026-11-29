@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestão de Academia</title>
+
+<!-- parte 1 - css -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<!-- parte 2 - html -->
+<body>
+
+<!-- tela 0 - login inicial -->
+<section id="login">
+
+  <div class="hero">
+    <h1>Gestão de Academia</h1>
+    <p>Matrículas, fichas de treino, presença e mensalidades em um só lugar.</p>
+  </div>
+
+
+  <div class="lwrap"><div class="lcard">
+    <h2>Entrar</h2>
+    <p class="sub">Acesse com seu usuário e senha</p>
+
+    <label for="u">Usuário</label>
+    <input id="u" placeholder="Ex.: instrutor@academia.com" autocomplete="username">
+
+    <label for="p">Senha</label>
+    <input id="p" type="password" autocomplete="current-password">
+
+    <div class="right"><button class="link" id="esq">Esqueci minha senha</button></div>
+    <button class="pri" id="entrar">Entrar</button>
+
+    <p id="lerr" class="sub" style="color:var(--bad)"></p>
+  </div></div>
+</section>
+
+<!-- ---------- O APP (começa escondido; aparece depois do login) ---------- -->
+<div id="app" class="hidden">
+
+  <!-- Menu lateral. data-t guarda o nome da tela que cada botão abre -->
+  <aside>
+    <h1>Gestão de Academia</h1>
+    <small>Painel do instrutor</small>
+    <nav>
+      <button data-t="perfil" class="on">Perfil do aluno</button>
+      <button data-t="ficha">Ficha de treino</button>
+      <button data-t="fin">Financeiro</button>
+    </nav>
+    <!-- botão Sair: fica FORA do <nav> de propósito, para não ser tratado como uma tela -->
+    <button id="sair" style="margin-top:24px;width:100%;background:none;border:1px solid #334155;color:#e2e8f0">Sair</button>
+  </aside>
+
+  <!-- área principal: as três telas moram aqui dentro -->
+  <main>
+
+    <!-- tela 1 - perfil do aluno -->
+    <section id="perfil">
+      <h1>Perfil do aluno</h1>
+      <p class="sub">Dados cadastrais, plano, situação e histórico de presença</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h2>Dados do aluno</h2>
+          <div id="dados"></div>
+        </div>
+
+        <!-- cartão da direita: histórico de presença -->
+        <div class="card">
+          <h2>Histórico de presença</h2>
+          <div class="top"><button class="pri" id="presenca">Registrar presença</button></div>
+          <div class="scroll"><table>
+            <thead><tr><th>Aluno</th><th>Data/hora</th></tr></thead>
+            <tbody id="hist"></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <!-- formulário de nova matrícula
+           maxlength = limite de caracteres que cabem no campo
+           inputmode = qual teclado aparece no celular (numérico, telefone) -->
+      <div class="card" style="margin-top:24px">
+        <h2>Matricular aluno</h2>
+        <div class="form">
+          <div><label for="mn">Nome</label><input id="mn" maxlength="60" placeholder="Ex.: Maria Silva"></div>
+          <div><label for="mc">CPF</label><input id="mc" maxlength="14" inputmode="numeric" placeholder="Ex.: 123.456.789-00"></div>
+          <div><label for="mt">Telefone</label><input id="mt" maxlength="15" inputmode="tel" placeholder="Ex.: (11) 99999-9999"></div>
+          <div><label for="mp">Plano</label>
+            <select id="mp"><option>Mensal</option><option>Trimestral</option><option>Anual</option></select>
+          </div>
+          <button class="pri" id="matricular">Matricular</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- tela 2 - ficha de treino ---------- -->
+    <section id="ficha" class="hidden">
+      <h1>Ficha de treino</h1>
+      <p class="sub">Exercícios com séries, repetições e dia da semana — edição pelo instrutor</p>
+
+      <!-- aqui o aluno é selecionado pelo CPF (só CPF, Nome e o botão) -->
+      <div class="card" style="margin-top:24px">
+        <h2>Aluno</h2>
+        <div class="form">
+          <div style="flex:2"><label for="fc">CPF do aluno</label><input id="fc" value="123" maxlength="14" inputmode="numeric"></div>
+          <div style="flex:2"><label for="fn">Nome</label><input id="fn" readonly></div>
+          <button id="buscar">Buscar ficha</button>
+        </div>
+      </div>
+
+      <!-- a lista de exercícios do aluno -->
+      <div class="card" style="margin-top:24px">
+        <h2>Exercícios da ficha</h2>
+        <div class="scroll"><table>
+          <thead><tr><th>Exercício</th><th>Séries</th><th>Repetições</th><th>Dia da semana</th><th>Ações</th></tr></thead>
+          <tbody id="ex"></tbody>
+        </table></div>
+      </div>
+
+      <!-- aqui adiciona um novo exercício (Séries e Repetições ficam SÓ aqui) -->
+      <div class="card" style="margin-top:24px">
+        <h2>Adicionar exercício</h2>
+        <div class="form">
+          <div style="flex:3"><label for="en">Exercício</label><input id="en" maxlength="60" placeholder="Ex.: Supino"></div>
+          <div><label for="es">Séries</label><input id="es" maxlength="2" inputmode="numeric" placeholder="Ex.: 3"></div>
+          <div><label for="er">Repetições</label><input id="er" maxlength="3" inputmode="numeric" placeholder="Ex.: 12"></div>
+          <div><label for="ed">Dia da semana</label>
+            <select id="ed">
+              <option>Segunda</option><option>Terça</option><option>Quarta</option>
+              <option>Quinta</option><option>Sexta</option><option>Sábado</option>
+            </select>
+          </div>
+          <button id="add">Adicionar</button>
+        </div>
+      </div>
+
+      <div class="foot"><button class="pri" id="salvar">Salvar ficha de treino</button></div>
+    </section>
+
+    <!-- tela 3 - financeiro -->
+    <section id="fin" class="hidden">
+      <h1>Financeiro</h1>
+      <p class="sub">Mensalidades em atraso e registro de pagamento</p>
+
+      <!-- os 3 indicadores no topo (preenchidos pelo JavaScript) -->
+      <div class="grid g3">
+        <div class="card kpi"><small>Mensalidades em atraso</small><div id="k1" style="color:var(--bad)"></div></div>
+        <div class="card kpi"><small>Total em atraso</small><div id="k2"></div></div>
+        <div class="card kpi"><small>Recebido no mês</small><div id="k3" style="color:var(--ok)"></div></div>
+      </div>
+
+      <!-- tabela de quem está devendo -->
+      <div class="card" style="margin-top:24px">
+        <h2>Mensalidades em atraso</h2>
+        <div class="scroll"><table style="min-width:720px">
+          <thead><tr><th>Aluno</th><th>CPF</th><th>Plano</th><th>Vencimento</th><th>Valor</th><th>Atraso</th><th>Ação</th></tr></thead>
+          <tbody id="atr"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- aqui aparecem os avisos rápidos -->
+<div id="toast" class="toast hidden" role="status"></div>
+
+
+<!-- parte 3 - js com a lógica do app.
+     Os dados ficam guardados no navegador (localStorage): ao atualizar a página,
+     você continua logado, na mesma tela e com tudo como estava. -->
+<script src="app.js"></script>
+</body>
+</html>
