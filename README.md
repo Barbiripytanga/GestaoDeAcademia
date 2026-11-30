@@ -50,3 +50,11 @@ docs/       histórias de usuário e casos de uso, plano de testes e protótipo
 
 ## Entrega
 02/12/2026
+
+## Protótipo (Figma)
+https://www.figma.com/design/WSVWusqhqaf1qd5dXNAQZg/gest%C3%A3o-de-academia?node-id=0-1
+
+![Login](docs/figma/00-login.png)
+![Perfil do aluno](docs/figma/01-perfil-do-aluno.png)
+![Ficha de treino](docs/figma/02-ficha-de-treino.png)
+![Financeiro](docs/figma/03-financeiro.png)
