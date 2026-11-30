@@ -1,8 +1,13 @@
 import model.Aluno;
 import model.Exercicio;
 import service.AlunoService;
+import service.MensalidadeService;
 import service.PresencaService;
 
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Main {
@@ -14,6 +19,7 @@ public class Main {
 
         AlunoService alunoService = new AlunoService();
         PresencaService presencaService = new PresencaService(alunoService);
+        MensalidadeService mensalidadeService = new MensalidadeService(Clock.systemDefaultZone());
 
         int opcao;
 
@@ -25,7 +31,9 @@ public class Main {
             System.out.println("4 - Registrar presenca");
             System.out.println("5 - Historico de presenca");
             System.out.println("6 - Listar alunos");
-            // aqui entram as opcoes de mensalidade
+            System.out.println("7 - Gerar mensalidade");
+            System.out.println("8 - Listar mensalidades em atraso");
+            System.out.println("9 - Registrar pagamento");
             System.out.println("0 - Sair");
             System.out.print("Escolha: ");
 
@@ -53,6 +61,16 @@ public class Main {
                     break;
                 case 6:
                     alunoService.listarAlunos();
+                    break;
+                case 7:
+                    gerarMensalidade(alunoService, mensalidadeService);
+                    break;
+                case 8:
+                    mensalidadeService.listarAtrasadas();
+                    break;
+                case 9:
+                    System.out.print("ID da mensalidade: ");
+                    mensalidadeService.registrarPagamento(lerInteiro());
                     break;
                 case 0:
                     System.out.println("Encerrando...");
@@ -114,6 +132,31 @@ public class Main {
         }
 
         alunoService.montarFicha(aluno, exercicios);
+    }
+
+    private static void gerarMensalidade(AlunoService alunoService, MensalidadeService mensalidadeService) {
+        System.out.print("CPF do aluno: ");
+        Aluno aluno = alunoService.buscarAluno(teclado.nextLine());
+
+        if (aluno == null) {
+            System.out.println("Aluno nao encontrado.");
+            return;
+        }
+
+        System.out.print("Vencimento (dd/MM/yyyy, vazio = daqui a 1 mes): ");
+        String texto = teclado.nextLine().trim();
+
+        if (texto.isEmpty()) {
+            mensalidadeService.gerarMensalidade(aluno);
+            return;
+        }
+
+        try {
+            LocalDate vencimento = LocalDate.parse(texto, DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+            mensalidadeService.gerarMensalidade(aluno, vencimento);
+        } catch (DateTimeParseException e) {
+            System.out.println("Data invalida.");
+        }
     }
 
     // Le uma linha e converte para numero. Se nao for numero, devolve -1.
