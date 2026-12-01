@@ -25,12 +25,12 @@ Sistema para gerenciar uma academia: matrícula de alunos, fichas de treino, con
 ## Estruturas de dados utilizadas
 - **Lista encadeada:** alunos e exercícios da ficha de treino
 - **Fila:** registro de presenças (entra pelo fim, sai pelo início)
-- **Ordenação:** mensalidades em atraso (a preencher)
+- **Ordenação:** mensalidades em atraso, da mais antiga para a mais recente (insertion sort próprio sobre lista encadeada)
 
 ## Tecnologias
 - Back-end: Java puro, sem frameworks
 - Front-end: HTML, CSS e JavaScript
-- Protótipo: Figma — (link a preencher)
+- Protótipo: Figma (link e prints na seção Protótipo)
 
 ## Estrutura de pastas
 ```
@@ -42,7 +42,11 @@ docs/       histórias de usuário e casos de uso, plano de testes e protótipo
 ## Como executar
 1. Abrir o projeto no IntelliJ IDEA (JDK 17).
 2. Executar a classe `Main` em `backend/src`.
-3. Usar o menu no console (matricular, ficha de treino, presença).
+3. Usar o menu no console (matricular, ficha de treino, presença, mensalidades e inativar aluno).
+4. Testes com data fixa: executar `TesteMensalidade` e `TesteRegras` em `backend/src`.
+
+## Ligação entre front e back
+O front é estático: abra `frontend/index.html` no navegador. O back-end roda pelo console, com demonstração na apresentação.
 
 ## Documentação
 - [Histórias de usuário e casos de uso](docs/historias-e-casos-de-uso.pdf)
