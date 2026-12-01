@@ -18,8 +18,8 @@ public class Main {
     public static void main(String[] args) {
 
         AlunoService alunoService = new AlunoService();
-        PresencaService presencaService = new PresencaService(alunoService);
         MensalidadeService mensalidadeService = new MensalidadeService(Clock.systemDefaultZone());
+        PresencaService presencaService = new PresencaService(alunoService, mensalidadeService);
 
         int opcao;
 
@@ -34,6 +34,7 @@ public class Main {
             System.out.println("7 - Gerar mensalidade");
             System.out.println("8 - Listar mensalidades em atraso");
             System.out.println("9 - Registrar pagamento");
+            System.out.println("10 - Inativar aluno");
             System.out.println("0 - Sair");
             System.out.print("Escolha: ");
 
@@ -41,7 +42,7 @@ public class Main {
 
             switch (opcao) {
                 case 1:
-                    matricular(alunoService);
+                    matricular(alunoService, mensalidadeService);
                     break;
                 case 2:
                     montarFicha(alunoService);
@@ -72,6 +73,10 @@ public class Main {
                     System.out.print("ID da mensalidade: ");
                     mensalidadeService.registrarPagamento(lerInteiro());
                     break;
+                case 10:
+                    System.out.print("CPF do aluno: ");
+                    alunoService.inativarAluno(teclado.nextLine());
+                    break;
                 case 0:
                     System.out.println("Encerrando...");
                     break;
@@ -81,7 +86,7 @@ public class Main {
         } while (opcao != 0);
     }
 
-    private static void matricular(AlunoService alunoService) {
+    private static void matricular(AlunoService alunoService, MensalidadeService mensalidadeService) {
         System.out.print("Nome: ");
         String nome = teclado.nextLine();
         System.out.print("CPF: ");
@@ -95,6 +100,8 @@ public class Main {
 
         if (alunoService.matricular(aluno)) {
             proximoId++;
+            // A primeira mensalidade é gerada junto com a matrícula.
+            mensalidadeService.gerarMensalidade(aluno);
         }
     }
 

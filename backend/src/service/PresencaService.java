@@ -10,10 +10,12 @@ public class PresencaService {
 
     private FilaPresencas presencas;
     private AlunoService alunoService;
+    private MensalidadeService mensalidadeService;
 
 
-    public PresencaService(AlunoService alunoService) {
+    public PresencaService(AlunoService alunoService, MensalidadeService mensalidadeService) {
         this.alunoService = alunoService;
+        this.mensalidadeService = mensalidadeService;
         this.presencas= new FilaPresencas();
     }
 
@@ -30,7 +32,10 @@ public class PresencaService {
             return false;
         }
 
-        // TODO: quando o MensalidadeService estiver pronto, avisar aqui se o aluno estiver em atraso.
+        // Só avisa: a presença é registrada mesmo com a mensalidade em atraso.
+        if (mensalidadeService.temAtraso(aluno)) {
+            System.out.println("ATENCAO: " + aluno.getNome() + " esta com mensalidade em atraso.");
+        }
 
         presencas.enfileirar(new Presenca(aluno, LocalDateTime.now()));
         System.out.println("Presenca registrada para " + aluno.getNome() + "!");

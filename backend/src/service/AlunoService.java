@@ -6,6 +6,8 @@ import model.Exercicio;
 import model.FichaTreino;
 import estrutura.ListaAlunos;
 
+import java.text.Normalizer;
+
 public class AlunoService {
 
     private ListaAlunos alunos;
@@ -14,7 +16,7 @@ public class AlunoService {
         alunos = new ListaAlunos();
     }
 
-    
+
     public boolean matricular(Aluno aluno) {
 
         if (aluno == null) {
@@ -42,7 +44,7 @@ public class AlunoService {
         return true;
     }
 
-    
+
     public Aluno buscarAluno(String cpf) {
 
         if (campoVazio(cpf)) {
@@ -52,7 +54,7 @@ public class AlunoService {
         return alunos.buscarPorCpf(cpf.trim());
     }
 
-   
+
     public boolean montarFicha(Aluno aluno, Exercicio[] exercicios) {
 
         if (aluno == null || exercicios == null
@@ -84,6 +86,11 @@ public class AlunoService {
                 return false;
             }
 
+            if (!diaValido(exercicio.getDia())) {
+                System.out.println("Dia da semana inválido (use de segunda a domingo).");
+                return false;
+            }
+
             ficha.adicionarExercicio(exercicio);
         }
 
@@ -93,7 +100,7 @@ public class AlunoService {
         return true;
     }
 
-    
+
     public FichaTreino verFicha(Aluno aluno) {
 
         if (aluno == null) {
@@ -113,6 +120,43 @@ public class AlunoService {
         cadastrado.getFichaTreino().exibirFicha();
 
         return cadastrado.getFichaTreino();
+    }
+
+    // Inativar não apaga o aluno: só troca ativo para false e mantém ficha e histórico.
+    public boolean inativarAluno(String cpf) {
+
+        Aluno aluno = buscarAluno(cpf);
+
+        if (aluno == null) {
+            System.out.println("Aluno não encontrado.");
+            return false;
+        }
+
+        if (!aluno.isAtivo()) {
+            System.out.println("Aluno já está inativo.");
+            return false;
+        }
+
+        aluno.setAtivo(false);
+        System.out.println("Aluno " + aluno.getNome() + " inativado.");
+        return true;
+    }
+
+    // Aceita segunda a domingo, com ou sem acento e com ou sem "-feira".
+    private boolean diaValido(String dia) {
+
+        String texto = Normalizer.normalize(dia.trim().toLowerCase(), Normalizer.Form.NFD)
+                .replaceAll("[^a-z]", "");
+
+        String[] dias = {"segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"};
+
+        for (int i = 0; i < dias.length; i++) {
+            if (texto.equals(dias[i]) || texto.equals(dias[i] + "feira")) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private boolean campoVazio(String valor) {
